@@ -1,0 +1,26 @@
+{
+  "name": "hongloumeng",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "红楼梦研习馆 —— 章回、人物、大观园、诗词、历史、器皿、服饰的多媒体学习网站",
+  "scripts": {
+    "dev": "vite --port 5188 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5188 --strictPort"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.4"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9"
+  }
+}

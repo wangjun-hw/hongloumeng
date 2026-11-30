@@ -1,0 +1,779 @@
+/* ============================================================
+   大观园：园图、景点详情、景目、兴废
+   ============================================================ */
+
+.garden-intro {
+  border-bottom: 1px solid var(--line);
+}
+
+.garden-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+  gap: clamp(36px, 6vw, 90px);
+  align-items: start;
+}
+
+.garden-intro__quote {
+  font-family: var(--font-kai);
+  font-size: clamp(21px, 2.5vw, 30px);
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  max-width: 760px;
+}
+
+.garden-intro__source {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+.garden-intro__side {
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.garden-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.garden-facts__item dt {
+  font-family: var(--font-kai);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--cinnabar);
+}
+
+.garden-facts__item dd {
+  margin: 6px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+}
+
+/* ---------- 园图区 ---------- */
+
+.garden-explorer {
+  background:
+    radial-gradient(1000px 500px at 100% 0%, rgba(120, 92, 56, 0.07), transparent 60%),
+    var(--paper);
+}
+
+.garden-explorer__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.garden-explorer__title {
+  margin-top: 12px;
+  font-size: clamp(32px, 4.2vw, 50px);
+  letter-spacing: 0.1em;
+}
+
+.garden-explorer__hint {
+  padding-bottom: 4px;
+}
+
+.garden-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.68fr);
+  gap: clamp(24px, 3.4vw, 48px);
+  align-items: start;
+}
+
+.garden-layout > * {
+  min-width: 0;
+}
+
+.garden-map-wrap {
+  position: relative;
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 247, 0.6), transparent 44%),
+    var(--paper-light);
+  border: 1px solid var(--line);
+  box-shadow: 0 34px 80px -60px rgba(43, 30, 16, 0.55);
+}
+
+.garden-map-wrap::before,
+.garden-map-wrap::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--gold);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.garden-map-wrap::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.garden-map-wrap::after {
+  right: 6px;
+  bottom: 6px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.gmap {
+  color: var(--ink-soft);
+  min-width: 0;
+}
+
+.gmap__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 2px 4px 14px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.gmap__title {
+  font-family: var(--font-kai);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+}
+
+.gmap__note {
+  margin-top: 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.gmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.gmap__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gmap__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.gmap__dot--place {
+  background: var(--ink-soft);
+  opacity: 0.55;
+}
+.gmap__dot--water {
+  background: #6f8578;
+  opacity: 0.6;
+}
+.gmap__dot--active {
+  background: var(--cinnabar);
+}
+
+.gmap__svg {
+  width: 100%;
+  height: auto;
+  margin-top: 6px;
+  display: block;
+  user-select: none;
+}
+
+.gmap__scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.gmap__swipe {
+  display: none;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+.gmap-node {
+  cursor: pointer;
+  color: var(--ink-soft);
+  outline: none;
+}
+
+.gmap-node__halo {
+  stroke: rgba(66, 52, 38, 0.22);
+  stroke-width: 1;
+  transition:
+    r 0.3s var(--ease),
+    fill 0.3s var(--ease),
+    stroke 0.3s var(--ease);
+}
+
+.gmap-node__glyph {
+  transition: transform 0.3s var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gmap-node__label {
+  font-family: var(--font-kai);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  fill: var(--ink-soft);
+  paint-order: stroke;
+  stroke: var(--paper-light);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: fill 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.gmap-node:hover,
+.gmap-node:focus-visible,
+.gmap-node.is-hover {
+  color: var(--cinnabar);
+}
+
+.gmap-node:hover .gmap-node__label,
+.gmap-node:focus-visible .gmap-node__label,
+.gmap-node.is-hover .gmap-node__label {
+  fill: var(--cinnabar);
+}
+
+.gmap-node.is-active {
+  color: var(--cinnabar);
+}
+
+.gmap-node.is-active .gmap-node__halo {
+  fill: rgba(156, 43, 37, 0.12);
+  stroke: rgba(156, 43, 37, 0.5);
+}
+
+.gmap-node.is-active .gmap-node__label {
+  fill: var(--cinnabar);
+  font-size: 17px;
+}
+
+.gmap-node__core {
+  fill: var(--cinnabar);
+}
+
+/* ---------- 景点详情 ---------- */
+
+.spot-detail {
+  position: sticky;
+  top: calc(var(--header-h) + 22px);
+  padding: clamp(22px, 2.6vw, 34px);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 247, 0.62), transparent 46%),
+    var(--paper-light);
+  border: 1px solid var(--line);
+  box-shadow: 0 26px 60px -46px rgba(43, 30, 16, 0.5);
+}
+
+.spot-detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spot-detail__chapter {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+}
+
+.spot-detail__name {
+  margin-top: 14px;
+  font-size: clamp(32px, 3.4vw, 44px);
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+.spot-detail__alias {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.spot-detail__residents {
+  margin-top: 14px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  color: var(--ink-mute);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.spot-detail__residents span {
+  font-family: var(--font-kai);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--cinnabar);
+  border: 1px solid rgba(156, 43, 37, 0.3);
+  padding: 1px 6px;
+  flex: none;
+}
+
+.spot-detail__desc {
+  margin-top: 16px;
+  font-family: var(--font-fang);
+  font-size: 13.5px;
+  line-height: 2;
+  color: var(--ink-soft);
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.spot-detail__desc::-webkit-scrollbar {
+  width: 4px;
+}
+.spot-detail__desc::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 4px;
+  border: 0;
+}
+
+.spot-detail__couplet {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--cinnabar);
+  background: rgba(156, 43, 37, 0.04);
+  font-family: var(--font-kai);
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.spot-detail__couplet span {
+  display: block;
+  font-family: var(--font-song);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--cinnabar);
+  margin-bottom: 3px;
+}
+
+.spot-detail__scenes {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.spot-detail__label {
+  font-family: var(--font-kai);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--ink-faint);
+}
+
+.spot-detail__scenes ul {
+  margin-top: 10px;
+}
+
+.spot-detail__scenes li {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-fang);
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--ink-mute);
+  padding: 4px 0;
+}
+
+.spot-detail__scenes li .num {
+  font-family: var(--font-kai);
+  font-size: 9px;
+  color: var(--gold);
+  padding-top: 2px;
+}
+
+.spot-detail__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.spot-detail__arrow {
+  font-family: var(--font-kai);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--cinnabar);
+  transition: opacity 0.3s var(--ease);
+}
+
+.spot-detail__arrow:hover {
+  opacity: 0.65;
+}
+
+.spot-detail__count {
+  font-family: var(--font-kai);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+/* ---------- 景目 ---------- */
+
+.garden-list {
+  background: var(--paper-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.garden-list__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.garden-group {
+  margin-top: 34px;
+}
+
+.garden-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.garden-group__head h3 {
+  font-family: var(--font-kai);
+  font-size: 22px;
+  letter-spacing: 0.2em;
+}
+
+.garden-group__head span {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.garden-group__head i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.garden-group__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.garden-tile {
+  text-align: left;
+  padding: 22px 22px 18px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.4s var(--ease),
+    transform 0.4s var(--ease),
+    background 0.4s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.garden-tile:hover,
+.garden-tile.is-active {
+  border-color: rgba(156, 43, 37, 0.4);
+  transform: translateY(-3px);
+  background: #fbf6e9;
+}
+
+.garden-tile.is-active {
+  box-shadow: inset 3px 0 0 var(--cinnabar);
+}
+
+.garden-tile__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.garden-tile__name {
+  font-family: var(--font-kai);
+  font-size: 21px;
+  letter-spacing: 0.1em;
+}
+
+.garden-tile__alias {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-align: right;
+  flex: none;
+}
+
+.garden-tile__residents {
+  margin-top: 7px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--cinnabar);
+}
+
+.garden-tile__desc {
+  margin-top: 9px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink-mute);
+}
+
+.garden-tile__more {
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--font-kai);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+/* ---------- 园外 ---------- */
+
+.garden-outside {
+  background: var(--paper);
+}
+
+.outside-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.outside-card {
+  padding: 26px 24px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.outside-card:hover {
+  border-color: rgba(156, 43, 37, 0.3);
+  transform: translateY(-3px);
+}
+
+.outside-card__num {
+  font-family: var(--font-kai);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.outside-card h3 {
+  margin-top: 10px;
+  font-size: 28px;
+  letter-spacing: 0.14em;
+}
+
+.outside-card__en {
+  margin-top: 3px;
+  font-size: 8px;
+  letter-spacing: 0.26em;
+  color: var(--ink-faint);
+}
+
+.outside-card > p:nth-of-type(2) {
+  margin-top: 14px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: var(--ink-mute);
+}
+
+.outside-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.outside-card li {
+  font-family: var(--font-kai);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  padding: 1px 8px;
+}
+
+/* ---------- 兴废 ---------- */
+
+.garden-phases {
+  background: var(--paper);
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.phase-grid .reveal {
+  background: var(--paper);
+  height: 100%;
+}
+
+.phase-card {
+  height: 100%;
+  padding: 26px 22px 30px;
+  background: var(--paper);
+  position: relative;
+  transition: background 0.4s var(--ease);
+}
+
+.phase-card:hover {
+  background: var(--paper-light);
+}
+
+.phase-card__num {
+  font-family: var(--font-kai);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--cinnabar);
+}
+
+.phase-card__time {
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.phase-card h3 {
+  margin-top: 4px;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+}
+
+.phase-card > p:last-child {
+  margin-top: 12px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 1080px) {
+  .garden-layout {
+    grid-template-columns: 1fr;
+  }
+  .spot-detail {
+    position: static;
+  }
+  .garden-intro__grid {
+    grid-template-columns: 1fr;
+  }
+  .garden-intro__side {
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+  }
+  .phase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .phase-grid .reveal:last-child {
+    grid-column: span 2;
+  }
+  .outside-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .garden-explorer__head,
+  .garden-list__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .garden-group__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gmap__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .gmap__legend {
+    display: none;
+  }
+  .gmap__svg {
+    min-width: 720px;
+  }
+  .gmap-node__label {
+    font-size: 19px;
+    stroke-width: 3px;
+  }
+  .gmap-node.is-active .gmap-node__label {
+    font-size: 21px;
+  }
+  .gmap__swipe {
+    display: block;
+  }
+}
+
+@media (max-width: 520px) {
+  .garden-group__grid {
+    grid-template-columns: 1fr;
+  }
+  .phase-grid {
+    grid-template-columns: 1fr;
+  }
+  .phase-grid .reveal:last-child {
+    grid-column: auto;
+  }
+  .garden-intro__side {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .garden-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gmap__legend {
+    display: none;
+  }
+}

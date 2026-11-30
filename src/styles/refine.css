@@ -1,0 +1,188 @@
+/* ============================================================
+   最终润色：可读性微调与新增加的氛围层
+   在全部样式之后加载，用于统一抬升微型字号、增强纸面层次。
+   ============================================================ */
+
+/* 微型文字不低于 10px，避免高 DPI 屏上发虚 */
+.brand__sub {
+  font-size: 9.5px;
+}
+
+.sec-head__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+}
+
+.guide-card__title em {
+  font-size: 9.5px;
+}
+
+.guide-card__meta {
+  font-size: 10.5px;
+}
+
+.beauty-card__flower {
+  font-size: 10.5px;
+}
+
+.beauty-footnote {
+  font-size: 12px;
+}
+
+.object-card__kicker {
+  font-size: 10px;
+}
+
+.film-cell__sub {
+  font-size: 10px;
+}
+
+.film-cell__line {
+  font-size: 11.5px;
+}
+
+.film-band__foot {
+  font-size: 11px;
+}
+
+.hero__kicker {
+  font-size: 11px;
+}
+
+.hero__poem-title {
+  font-size: 12.5px;
+}
+
+.hero__poem-foot span {
+  font-size: 10.5px;
+}
+
+.hero__scroll {
+  font-size: 11px;
+}
+
+.chapter-card__label,
+.chapter-card__foot,
+.chapter-card__badge,
+.chapter-card__more,
+.poem-card__chapter,
+.poem-card__foot,
+.poem-card__more,
+.char-card__alias,
+.char-card__foot,
+.char-card__more {
+  font-size: 10.5px;
+}
+
+.artifact-card__top,
+.artifact-card__cat,
+.artifact-card__material,
+.artifact-card__detail {
+  font-size: 11px;
+}
+
+.chapter-facts dt,
+.char-facts dt,
+.timeline__year span,
+.edition-card__system,
+.figure-card__index,
+.outside-card__num,
+.film-notes__spec span {
+  font-size: 10.5px;
+}
+
+.tag {
+  font-size: 12.5px;
+}
+
+/* 纸面层次略增强：淡彩更明显，但仍低于文字对比 */
+.section::before {
+  opacity: 0.6;
+}
+
+.page-head__watermark {
+  opacity: 0.062;
+}
+
+.page-head__deco::after {
+  opacity: 0.13;
+}
+
+.home-guide::after {
+  opacity: 0.045;
+}
+
+.home-beauties::after {
+  opacity: 0.042;
+}
+
+.home-objects::after {
+  opacity: 0.045;
+}
+
+/* 顶部导航在纸张上的细线更清楚 */
+.site-header.is-solid {
+  background: rgba(247, 240, 225, 0.9);
+}
+
+/* 图片/图示边框统一略深，避免整个页面“糊成一片” */
+.artifact-card__art,
+.clothing-feature__art,
+.garden-map-wrap,
+.poem-reader,
+.chapter-aside__card,
+.char-aside__card,
+.relation-graph {
+  border-color: rgba(66, 52, 38, 0.2);
+}
+
+/* 印章内的纸纹减弱，让印字更清楚 */
+.seal::before {
+  opacity: 0.16;
+}
+
+/* 书法仅保留在印章、水印等图形元素上；正文与标题统一微软雅黑 */
+.site-footer::before,
+.poetry-band__watermark,
+.char-poem::before,
+.literature-intro__mark,
+.home-guide::after,
+.home-beauties::after,
+.home-objects::after {
+  font-family: var(--font-seal);
+}
+
+.brand__name,
+.footer__name {
+  font-weight: 600;
+}
+
+/* 大号数字略加重，雅黑下更有分量 */
+.hero__stat-num,
+.chapter-stats strong,
+.character-stats strong,
+.history-stats strong,
+.objects-stats strong,
+.poem-stats strong,
+.literature-intro__count strong {
+  font-weight: 600;
+}
+
+/* 诗歌竖排用雅黑，字面更清楚 */
+.poem-vertical__line,
+.poem-horizontal p,
+.hero__poem-lines span,
+.poetry-band__verse-lines span,
+.char-poem__lines span {
+  font-weight: 400;
+}
+
+/* 正文中的说明文字稍微加深，长段落更易读 */
+.small,
+.poem-card__excerpt,
+.chapter-card__summary,
+.char-card__role,
+.guide-card__desc,
+.spot-line__desc {
+  color: #574c3f;
+}

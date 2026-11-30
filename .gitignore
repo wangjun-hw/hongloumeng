@@ -1,0 +1,9 @@
+node_modules
+dist
+.tmp
+.chrome-*
+.edge-profile
+preview.log
+preview.err
+chrome.err
+shots/*.png

@@ -1,0 +1,650 @@
+/* ============================================================
+   历史：年表、曹家世系、版本、人物、红学
+   ============================================================ */
+
+.history-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(26px, 4vw, 44px);
+}
+
+.history-head h2 {
+  margin-top: 12px;
+  font-size: clamp(32px, 4.2vw, 50px);
+  letter-spacing: 0.1em;
+}
+
+.history-intro {
+  border-bottom: 1px solid var(--line);
+}
+
+.history-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.history-intro__quote {
+  font-family: var(--font-kai);
+  font-size: clamp(22px, 2.8vw, 34px);
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+}
+
+.history-intro__source {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+.history-intro__side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.history-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.history-stats strong {
+  font-family: var(--font-kai);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--cinnabar);
+}
+
+.history-stats span {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+/* 年表 */
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.history-count {
+  margin-left: 3px;
+  font-size: 9px;
+  opacity: 0.55;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 10px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 143px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: linear-gradient(
+    var(--line-strong),
+    var(--line-strong) 92%,
+    transparent
+  );
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 116px 24px minmax(0, 1fr);
+  grid-template-areas: "year rail body";
+  gap: 0 16px;
+  padding: 17px 0;
+  align-items: start;
+}
+
+.timeline__year {
+  grid-area: year;
+  text-align: right;
+  padding-top: 3px;
+}
+
+.timeline__year strong {
+  display: block;
+  font-family: var(--font-kai);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cinnabar);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.timeline__year span {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  padding: 0 5px;
+}
+
+.timeline__rail {
+  grid-area: rail;
+  position: relative;
+  height: 100%;
+}
+
+.timeline__rail i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 9px auto 0;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--cinnabar);
+  position: relative;
+  z-index: 1;
+}
+
+.timeline__item:hover .timeline__rail i {
+  background: var(--cinnabar);
+}
+
+.timeline__body {
+  grid-area: body;
+  padding-bottom: 8px;
+  padding-left: 10px;
+}
+
+.timeline__body h3 {
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.timeline__body p {
+  margin-top: 6px;
+  font-family: var(--font-fang);
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--ink-mute);
+  max-width: 760px;
+}
+
+/* 家世 */
+.history-family {
+  background: var(--paper-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.history-family__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.family-tree-card {
+  padding: clamp(14px, 2vw, 26px);
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  overflow-x: auto;
+}
+
+.history-family__layout > * {
+  min-width: 0;
+}
+
+.family-tree {
+  width: 100%;
+  height: auto;
+}
+
+.family-tree__node rect {
+  fill: rgba(255, 253, 247, 0.7);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.family-tree__node.is-accent rect {
+  fill: var(--cinnabar);
+  stroke: var(--cinnabar);
+}
+
+.family-tree__name {
+  font-family: var(--font-kai);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  fill: var(--ink);
+}
+
+.family-tree__role {
+  font-family: var(--font-fang);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  fill: var(--ink-faint);
+}
+
+.family-tree__node.is-accent .family-tree__name {
+  fill: #fbf4e5;
+}
+
+.family-tree__node.is-accent .family-tree__role {
+  fill: rgba(251, 244, 229, 0.68);
+}
+
+.family-tree__note {
+  font-family: var(--font-fang);
+  font-size: 9px;
+  fill: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+.history-family__text p {
+  font-family: var(--font-fang);
+  font-size: 14.5px;
+  line-height: 2.1;
+  color: var(--ink-soft);
+}
+
+.history-family__text p + p {
+  margin-top: 14px;
+}
+
+/* 版本 */
+.edition-branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 26px;
+}
+
+.edition-branch {
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+}
+
+.edition-branch--zhi {
+  border-right: 0;
+}
+
+.edition-branch--cheng {
+  border-left: 0;
+}
+
+.edition-branch__label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+.edition-branch h3 {
+  margin-top: 8px;
+  font-size: 30px;
+  letter-spacing: 0.14em;
+}
+
+.edition-branch > p:nth-of-type(2) {
+  margin-top: 10px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: var(--ink-mute);
+}
+
+.edition-branch__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.edition-branch__chips span {
+  font-family: var(--font-kai);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: rgba(66, 52, 38, 0.06);
+  padding: 3px 9px;
+}
+
+.edition-branch__join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--ink-faint);
+}
+
+.edition-branch__join span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--cinnabar);
+  color: var(--cinnabar);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-kai);
+  font-size: 15px;
+}
+
+.edition-branch__join i {
+  width: 1px;
+  height: 40px;
+  background: var(--line-strong);
+}
+
+.edition-branch__join p {
+  font-family: var(--font-kai);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  writing-mode: vertical-rl;
+}
+
+.edition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.edition-grid .reveal {
+  height: 100%;
+}
+
+.edition-card {
+  height: 100%;
+  padding: 22px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.edition-card:hover {
+  border-color: rgba(156, 43, 37, 0.3);
+  transform: translateY(-3px);
+}
+
+.edition-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.edition-card__system {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  padding: 1px 7px;
+}
+
+.edition-card__system.is-zhi {
+  color: var(--cinnabar);
+  border-color: rgba(156, 43, 37, 0.3);
+}
+
+.edition-card__year {
+  font-family: var(--font-kai);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.edition-card h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+
+.edition-card p {
+  margin-top: 8px;
+  font-family: var(--font-fang);
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--ink-mute);
+}
+
+/* 人物 */
+.history-figures {
+  background: var(--paper-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.figure-grid .reveal {
+  height: 100%;
+}
+
+.figure-card {
+  height: 100%;
+  padding: 24px 22px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  position: relative;
+}
+
+.figure-card__index {
+  font-family: var(--font-kai);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.figure-card h3 {
+  margin-top: 12px;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+}
+
+.figure-card__role {
+  margin-top: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--cinnabar);
+}
+
+.figure-card__text {
+  margin-top: 10px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: var(--ink-mute);
+}
+
+/* 红学 */
+.school-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.school-grid .reveal {
+  height: 100%;
+}
+
+.school-card {
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+}
+
+.school-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.school-card__top h3 {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+.school-card__top span {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  flex: none;
+}
+
+.school-card p {
+  margin-top: 12px;
+  font-family: var(--font-fang);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: var(--ink-mute);
+}
+
+.history-footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.history-footnote p {
+  font-family: var(--font-fang);
+  font-size: 12px;
+  line-height: 1.95;
+  color: var(--ink-faint);
+  max-width: 720px;
+}
+
+@media (max-width: 1080px) {
+  .history-intro__grid {
+    grid-template-columns: 1fr;
+  }
+  .history-intro__side {
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+  }
+  .history-stats {
+    max-width: 380px;
+  }
+  .history-family__layout {
+    grid-template-columns: 1fr;
+  }
+  .edition-grid,
+  .figure-grid,
+  .school-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .history-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .edition-branches {
+    grid-template-columns: 1fr;
+  }
+  .edition-branch--zhi,
+  .edition-branch--cheng {
+    border: 1px solid var(--line);
+  }
+  .edition-branch__join {
+    flex-direction: row;
+    gap: 14px;
+    padding: 14px;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+  .edition-branch__join i {
+    width: 40px;
+    height: 1px;
+  }
+  .edition-branch__join p {
+    writing-mode: horizontal-tb;
+  }
+  .timeline::before {
+    left: 11px;
+  }
+  .timeline__item {
+    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-areas:
+      "rail year"
+      "rail body";
+    gap: 4px 12px;
+    padding: 15px 0;
+  }
+  .timeline__year {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 0;
+  }
+  .timeline__year strong {
+    display: inline;
+    font-size: 17px;
+  }
+  .timeline__year span {
+    margin-top: 0;
+  }
+  .timeline__rail i {
+    margin: 6px auto 0;
+  }
+  .timeline__body {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .edition-grid,
+  .figure-grid,
+  .school-grid {
+    grid-template-columns: 1fr;
+  }
+  .family-tree {
+    min-width: 640px;
+  }
+  .history-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .history-intro__side {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .history-family__text p {
+    font-size: 13.5px;
+  }
+}
