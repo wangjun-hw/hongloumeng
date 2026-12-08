@@ -1,11 +1,11 @@
-/* ============================================================
+﻿/* ============================================================
    最终润色：可读性微调与新增加的氛围层
    在全部样式之后加载，用于统一抬升微型字号、增强纸面层次。
    ============================================================ */
 
 /* 微型文字不低于 10px，避免高 DPI 屏上发虚 */
 .brand__sub {
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .sec-head__eyebrow {
@@ -14,15 +14,15 @@
 }
 
 .guide-card__title em {
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .guide-card__meta {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .beauty-card__flower {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .beauty-footnote {
@@ -30,11 +30,11 @@
 }
 
 .object-card__kicker {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .film-cell__sub {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .film-cell__line {
@@ -54,7 +54,7 @@
 }
 
 .hero__poem-foot span {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .hero__scroll {
@@ -71,7 +71,7 @@
 .char-card__alias,
 .char-card__foot,
 .char-card__more {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .artifact-card__top,
@@ -88,7 +88,7 @@
 .figure-card__index,
 .outside-card__num,
 .film-notes__spec span {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .tag {
@@ -186,3 +186,4 @@
 .spot-line__desc {
   color: #574c3f;
 }
+

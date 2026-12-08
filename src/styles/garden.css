@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    大观园：园图、景点详情、景目、兴废
    ============================================================ */
 
@@ -156,7 +156,7 @@
 
 .gmap__note {
   margin-top: 3px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -165,7 +165,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
@@ -215,7 +215,7 @@
   display: none;
   margin-top: 10px;
   text-align: center;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--ink-faint);
 }
@@ -305,7 +305,7 @@
 }
 
 .spot-detail__chapter {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--ink-faint);
 }
@@ -336,7 +336,7 @@
 
 .spot-detail__residents span {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--cinnabar);
   border: 1px solid rgba(156, 43, 37, 0.3);
@@ -379,7 +379,7 @@
 .spot-detail__couplet span {
   display: block;
   font-family: var(--font-song);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   color: var(--cinnabar);
   margin-bottom: 3px;
@@ -393,7 +393,7 @@
 
 .spot-detail__label {
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   color: var(--ink-faint);
 }
@@ -415,7 +415,7 @@
 
 .spot-detail__scenes li .num {
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--gold);
   padding-top: 2px;
 }
@@ -444,7 +444,7 @@
 
 .spot-detail__count {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--ink-faint);
 }
@@ -483,7 +483,7 @@
 }
 
 .garden-group__head span {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--gold);
   letter-spacing: 0.1em;
 }
@@ -538,7 +538,7 @@
 }
 
 .garden-tile__alias {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--gold);
   text-align: right;
@@ -547,7 +547,7 @@
 
 .garden-tile__residents {
   margin-top: 7px;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--cinnabar);
 }
@@ -564,7 +564,7 @@
   margin-top: auto;
   padding-top: 14px;
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -595,7 +595,7 @@
 
 .outside-card__num {
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--gold);
 }
@@ -632,7 +632,7 @@
 
 .outside-card li {
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
   border: 1px solid var(--line);
@@ -672,14 +672,14 @@
 
 .phase-card__num {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--cinnabar);
 }
 
 .phase-card__time {
   margin-top: 20px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--gold);
 }
@@ -777,3 +777,4 @@
     display: none;
   }
 }
+

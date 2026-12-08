@@ -48,7 +48,11 @@ const ADAPTATIONS = [
 export function Film() {
   useDocumentTitle('影像')
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(true)
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [playing, setPlaying] = useState(!prefersReduced)
   const [progress, setProgress] = useState(0)
   const [restartKey, setRestartKey] = useState(0)
   const frameRef = useRef<HTMLDivElement | null>(null)
@@ -88,10 +92,8 @@ export function Film() {
       <section className="film-cinema">
         <div className="wrap film-cinema__head">
           <div>
-            <p className="eyebrow" style={{ color: 'rgba(240,230,210,.42)' }}>
-              FILM · 四时水墨
-            </p>
             <h1>一梦四季</h1>
+            <p className="film-cinema__eyebrow">FILM · 四时水墨 · 第九分册</p>
           </div>
           <div className="film-cinema__intro">
             <p>

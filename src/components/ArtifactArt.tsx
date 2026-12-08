@@ -1,4 +1,4 @@
-import { useId } from 'react'
+﻿import { useId } from 'react'
 import type { Artifact } from '../data/types'
 
 type Shape =
@@ -882,9 +882,10 @@ export function ArtifactArt({ artifact, className = '' }: { artifact: Artifact; 
           {seal}
         </text>
       </g>
-      <text x="30" y="320" fontFamily="Microsoft YaHei, sans-serif" fontSize="9" fill="#f3e9d4" opacity="0.62" letterSpacing="2.4">
+      <text x="30" y="320" fontFamily="SimHei, sans-serif" fontSize="11" fill="#f3e9d4" opacity="0.85" letterSpacing="2.4">
         依原文描写意绘
       </text>
     </svg>
   )
 }
+

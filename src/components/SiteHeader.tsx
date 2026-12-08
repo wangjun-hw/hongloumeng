@@ -1,74 +1,53 @@
 import { useEffect } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Seal } from './Seal'
+import { Link, useLocation } from 'react-router-dom'
 import { IconClose, IconMenu, IconSearch } from './icons'
-import { useScrolled } from '../hooks/useReveal'
+import { DIVISIONS, type Division } from '../data/divisions'
 
-export const NAV_ITEMS = [
-  { to: '/chapters', label: '章回', num: '一' },
-  { to: '/characters', label: '人物', num: '二' },
-  { to: '/garden', label: '大观园', num: '三' },
-  { to: '/poetry', label: '诗词', num: '四' },
-  { to: '/history', label: '历史', num: '五' },
-  { to: '/literature', label: '文学', num: '六' },
-  { to: '/artifacts', label: '器皿', num: '七' },
-  { to: '/clothing', label: '服饰', num: '八' },
-  { to: '/film', label: '影像', num: '九' },
-]
+export const NAV_ITEMS = DIVISIONS.filter((d) => d.id !== 'home').map((d) => ({
+  to: d.to,
+  label: d.label,
+  num: d.no,
+}))
 
 type HeaderProps = {
+  division: Division
   onSearch: () => void
   onMenu: () => void
 }
 
-export function SiteHeader({ onSearch, onMenu }: HeaderProps) {
-  const scrolled = useScrolled(30)
-  const { pathname } = useLocation()
-  const isHome = pathname === '/'
-  const dark = isHome && !scrolled
-  const solid = !isHome || scrolled
-
+export function SiteHeader({ division, onSearch, onMenu }: HeaderProps) {
   return (
-    <header className={`site-header${solid ? ' is-solid' : ''}${dark ? ' is-dark' : ''}`}>
-      <div className="site-header__inner">
+    <header className="site-header masthead">
+      <div className="site-header__inner masthead__inner">
         <Link to="/" className="brand" aria-label="红楼梦研习馆首页">
-          <Seal char="红" size={38} className="brand__seal" />
-          <span className="brand__text">
-            <span className="brand__name">红楼梦研习馆</span>
-            <span className="brand__sub">Hong Lou Meng · Study</span>
-          </span>
+          <span className="brand__name">红楼梦研习馆</span>
+          <span className="brand__sub">HONGLOUMENG STUDIES · REFERENCE MANUAL · FIRST EDITION</span>
         </Link>
 
-        <nav className="nav" aria-label="主导航">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `nav__link${isActive ? ' is-active' : ''}`}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+        <p className="masthead__vol">
+          <span className="masthead__vol-no">{division.no}</span>
+          <span className="masthead__vol-name">{division.label}</span>
+          <span className="masthead__vol-note">{division.note}</span>
+        </p>
 
         <div className="header-actions">
           <button
             type="button"
             className="search-trigger"
             onClick={onSearch}
-            aria-label="搜索全书内容（Ctrl K）"
+            aria-label="检索全书（Ctrl K）"
           >
-            <IconSearch size={18} />
-            <span className="search-trigger__label">搜索</span>
+            <IconSearch size={15} />
+            <span className="search-trigger__label">索引</span>
             <kbd className="search-trigger__kbd">Ctrl K</kbd>
           </button>
           <button
             type="button"
             className="icon-btn menu-btn"
             onClick={onMenu}
-            aria-label="打开导航菜单"
+            aria-label="打开分册目录"
           >
-            <IconMenu size={20} />
+            <IconMenu size={19} />
           </button>
         </div>
       </div>
@@ -107,25 +86,17 @@ export function MobileMenu({ open, onClose, onSearch }: MobileMenuProps) {
 
   if (!open) return null
 
-  const items = [{ to: '/', label: '首页', num: '〇' }, ...NAV_ITEMS]
-
   return (
-    <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="分册目录">
       <div className="mobile-menu__head">
-        <Link to="/" className="brand" onClick={onClose}>
-          <Seal char="红" size={38} className="brand__seal" />
-          <span className="brand__text">
-            <span className="brand__name">红楼梦研习馆</span>
-            <span className="brand__sub">Hong Lou Meng · Study</span>
-          </span>
-        </Link>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label="关闭菜单">
+        <span className="mobile-menu__title">分册目录</span>
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="关闭目录">
           <IconClose size={20} />
         </button>
       </div>
 
-      <nav className="mobile-menu__list" aria-label="移动端导航">
-        {items.map((item) => (
+      <nav className="mobile-menu__list" aria-label="分册">
+        {[{ to: '/', label: '总目', num: '00' }, ...NAV_ITEMS].map((item) => (
           <div className="mobile-menu__item" key={item.to}>
             <Link
               to={item.to}
@@ -141,12 +112,12 @@ export function MobileMenu({ open, onClose, onSearch }: MobileMenuProps) {
 
       <div className="mobile-menu__foot">
         <button type="button" className="link-underline" onClick={onSearch}>
-          <IconSearch size={15} /> 搜索全书
+          <IconSearch size={15} /> 检索全书
         </button>
-        <p style={{ marginTop: 20 }}>
+        <p>
           满纸荒唐言，一把辛酸泪。
           <br />
-          都云作者痴，谁解其中味？
+          都云作者痴，谁解其中味。
         </p>
       </div>
     </div>

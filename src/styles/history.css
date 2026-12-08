@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    历史：年表、曹家世系、版本、人物、红学
    ============================================================ */
 
@@ -72,7 +72,7 @@
 }
 
 .history-stats span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
 }
@@ -87,7 +87,7 @@
 
 .history-count {
   margin-left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   opacity: 0.55;
 }
 
@@ -138,7 +138,7 @@
 .timeline__year span {
   display: inline-block;
   margin-top: 3px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
   border: 1px solid var(--line);
@@ -240,7 +240,7 @@
 
 .family-tree__role {
   font-family: var(--font-fang);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   fill: var(--ink-faint);
 }
@@ -255,7 +255,7 @@
 
 .family-tree__note {
   font-family: var(--font-fang);
-  font-size: 9px;
+  font-size: 11px;
   fill: var(--ink-faint);
   letter-spacing: 0.04em;
 }
@@ -295,7 +295,7 @@
 }
 
 .edition-branch__label {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--ink-faint);
 }
@@ -362,7 +362,7 @@
 
 .edition-branch__join p {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   writing-mode: vertical-rl;
 }
@@ -398,7 +398,7 @@
 }
 
 .edition-card__system {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
   border: 1px solid var(--line);
@@ -458,7 +458,7 @@
 
 .figure-card__index {
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--gold);
 }
@@ -471,7 +471,7 @@
 
 .figure-card__role {
   margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--cinnabar);
 }
@@ -515,7 +515,7 @@
 }
 
 .school-card__top span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
   flex: none;
@@ -648,3 +648,4 @@
     font-size: 13.5px;
   }
 }
+

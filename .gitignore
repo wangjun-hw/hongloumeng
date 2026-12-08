@@ -7,3 +7,9 @@ preview.log
 preview.err
 chrome.err
 shots/*.png
+
+# impeccable 工作材料（截图、决策草稿、运行时）
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/config.local.json

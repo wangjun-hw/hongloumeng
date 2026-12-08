@@ -11,6 +11,7 @@ type SectionHeadProps = {
   light?: boolean
 }
 
+/** 节标题：编号 + 标签 + 黑体标题 + 说明，发丝线收口 */
 export function SectionHead({ num, eyebrow, title, desc, link, light = false }: SectionHeadProps) {
   return (
     <div className={`sec-head${light ? ' sec-head--light' : ''}`}>
@@ -19,8 +20,8 @@ export function SectionHead({ num, eyebrow, title, desc, link, light = false }: 
           {num}
         </span>
         <div>
-          <p className="sec-head__eyebrow">{eyebrow}</p>
           <h2 className="sec-head__title">{title}</h2>
+          <p className="sec-head__eyebrow">{eyebrow}</p>
         </div>
       </div>
       <div className="sec-head__side">

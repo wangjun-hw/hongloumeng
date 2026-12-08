@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    名物：器皿与服饰
    ============================================================ */
 
@@ -53,7 +53,7 @@
 }
 
 .objects-stats span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
 }
@@ -92,14 +92,14 @@
 
 .objects-chart__row em {
   font-style: normal;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--ink-faint);
   text-align: right;
 }
 
 .objects-chart__note {
   margin-top: 12px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -161,7 +161,7 @@
 }
 
 .featured-object__cat {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--gold);
 }
@@ -174,7 +174,7 @@
 
 .featured-object__material {
   margin-top: 5px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
@@ -215,7 +215,7 @@
 
 .objects-count {
   margin-left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   opacity: 0.55;
 }
 
@@ -302,7 +302,7 @@
   top: 12px;
   right: 12px;
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-mute);
   border: 1px solid var(--line);
@@ -322,7 +322,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -340,7 +340,7 @@
 
 .artifact-card__material {
   margin-top: 4px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--gold);
 }
@@ -365,7 +365,7 @@
 
 .artifact-card__detail span {
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--cinnabar);
   border: 1px solid rgba(156, 43, 37, 0.3);
@@ -414,7 +414,7 @@
 
 .clothing-summary__row em {
   font-style: normal;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--gold);
 }
 
@@ -464,7 +464,7 @@
 }
 
 .clothing-feature__meta {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--gold);
 }
@@ -477,7 +477,7 @@
 
 .clothing-feature__worn {
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--cinnabar);
 }
@@ -622,13 +622,13 @@
 .palette-card p {
   margin-top: 2px;
   font-family: var(--font-fang);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-faint);
 }
 
 .palette-note {
   margin-top: 14px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
@@ -731,3 +731,4 @@
     height: 118px;
   }
 }
+

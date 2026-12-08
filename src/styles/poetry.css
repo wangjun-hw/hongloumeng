@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    诗词卷：体裁、名篇、索引、竖排阅读
    ============================================================ */
 
@@ -72,7 +72,7 @@
 }
 
 .poem-stats span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--ink-faint);
 }
@@ -117,14 +117,14 @@
 }
 
 .poem-chart__count {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-faint);
   text-align: right;
 }
 
 .poem-chart__note {
   margin-top: 14px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -205,14 +205,14 @@
 
 .featured-poem__num {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--gold);
 }
 
 .featured-poem__genre {
   margin-top: 14px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: rgba(240, 230, 210, 0.4);
 }
@@ -283,7 +283,7 @@
 
 .poetry-count {
   margin-left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   opacity: 0.55;
 }
 
@@ -355,7 +355,7 @@
 
 .poem-card__genre {
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--cinnabar);
   border: 1px solid rgba(156, 43, 37, 0.28);
@@ -363,7 +363,7 @@
 }
 
 .poem-card__chapter {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
@@ -401,7 +401,7 @@
   margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
@@ -463,7 +463,7 @@
 
 .poem-detail__author em {
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
   padding-left: 14px;
@@ -490,7 +490,7 @@
 }
 
 .poem-reader__count {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--ink-faint);
 }
@@ -522,7 +522,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
 }
@@ -698,7 +698,7 @@
 }
 
 .poem-nav__dir {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--ink-faint);
 }
@@ -749,7 +749,7 @@
 }
 
 .poem-related__card > span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--cinnabar);
 }
@@ -864,3 +864,4 @@
     grid-template-columns: 1fr;
   }
 }
+

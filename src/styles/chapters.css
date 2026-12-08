@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    章回：结构图、回目索引、精读页
    ============================================================ */
 
@@ -48,7 +48,7 @@
 }
 
 .chapter-stats span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
 }
@@ -163,7 +163,7 @@
 }
 
 .chapter-chart__desc-title span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--gold);
 }
@@ -182,7 +182,7 @@
 
 .chapter-chart__hint {
   margin-top: 14px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -216,7 +216,7 @@
 
 .chapters-count {
   margin-left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   opacity: 0.55;
 }
 
@@ -280,7 +280,7 @@
 }
 
 .chapter-group__range {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--gold);
 }
@@ -347,14 +347,14 @@
 }
 
 .chapter-card__label {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--ink-faint);
 }
 
 .chapter-card__badge {
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--cinnabar);
   border: 1px solid rgba(156, 43, 37, 0.3);
@@ -399,14 +399,14 @@
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px dashed var(--line);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
 
 .chapter-card__more {
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--cinnabar);
   letter-spacing: 0.08em;
   flex: none;
@@ -571,7 +571,7 @@
   display: grid;
   place-items: center;
   font-family: var(--font-kai);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--cinnabar);
 }
 
@@ -687,7 +687,7 @@
 }
 
 .chapter-nearby a span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--ink-faint);
 }
@@ -720,7 +720,7 @@
 
 .chapter-facts dt {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
   padding-top: 2px;
@@ -768,7 +768,7 @@
 .chapter-progress span {
   display: block;
   margin-top: 6px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -802,7 +802,7 @@
 }
 
 .chapter-pager__item span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--ink-faint);
 }
@@ -877,7 +877,7 @@
     height: 112px;
   }
   .chapter-chart__seg-name {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.08em;
   }
   .chapter-chart__seg-range {
@@ -911,3 +911,4 @@
     align-items: flex-start;
   }
 }
+

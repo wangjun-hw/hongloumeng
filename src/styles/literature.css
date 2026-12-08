@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    文学：专题索引、专题阅读
    ============================================================ */
 
@@ -61,7 +61,7 @@
 }
 
 .literature-intro__count span {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
 }
@@ -126,7 +126,7 @@
 }
 
 .lit-card__meta {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
@@ -387,7 +387,7 @@
 }
 
 .lit-aside li span {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--gold);
   padding-top: 2px;
   flex: none;
@@ -425,7 +425,7 @@
 }
 
 .lit-pager__item span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--ink-faint);
 }
@@ -502,3 +502,4 @@
     padding: 22px;
   }
 }
+

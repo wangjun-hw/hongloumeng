@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    人物：总览、十二钗、人物卡、人物小传、关系图
    ============================================================ */
 
@@ -36,7 +36,7 @@
 }
 
 .character-stats span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
 }
@@ -109,7 +109,7 @@
 }
 
 .twelve-ribbon__flower {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
@@ -143,7 +143,7 @@
 
 .characters-count {
   margin-left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   opacity: 0.55;
 }
 
@@ -265,7 +265,7 @@
 }
 
 .char-card__fam {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
   border: 1px solid var(--line);
@@ -294,7 +294,7 @@
 
 .char-card__alias {
   margin-top: 4px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--gold);
   min-height: 15px;
@@ -323,7 +323,7 @@
 }
 
 .char-card__traits li {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
   background: rgba(66, 52, 38, 0.05);
@@ -338,14 +338,14 @@
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px dashed var(--line);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
 
 .char-card__more {
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--cinnabar);
   letter-spacing: 0.08em;
   flex: none;
@@ -575,7 +575,7 @@
 }
 
 .char-hero__flower span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--cinnabar);
   border: 1px solid rgba(156, 43, 37, 0.3);
@@ -593,7 +593,7 @@
 .char-hero__seal-label {
   writing-mode: vertical-rl;
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.3em;
   color: var(--ink-faint);
 }
@@ -808,7 +808,7 @@
 
 .char-facts dt {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-faint);
   padding-top: 2px;
@@ -846,7 +846,7 @@
 
 .char-relation__label {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
@@ -903,7 +903,7 @@
 
 .relation-graph__edge-label {
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   fill: var(--ink-faint);
   paint-order: stroke;
@@ -1027,7 +1027,7 @@
 .char-related__card p {
   margin-top: 3px;
   font-family: var(--font-fang);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.6;
   color: var(--ink-faint);
   display: -webkit-box;
@@ -1133,7 +1133,7 @@
 
 .network__chip span {
   font-family: var(--font-song);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: rgba(240, 230, 210, 0.35);
 }
@@ -1176,7 +1176,7 @@
 }
 
 .network__tools .network__tool-text {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   padding: 0 11px;
 }
@@ -1292,7 +1292,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px 14px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: rgba(240, 230, 210, 0.42);
   pointer-events: none;
@@ -1315,7 +1315,7 @@
   position: absolute;
   right: 16px;
   bottom: 13px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: rgba(240, 230, 210, 0.3);
   pointer-events: none;
@@ -1373,7 +1373,7 @@
 }
 
 .network__stats span {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: rgba(240, 230, 210, 0.35);
 }
@@ -1404,7 +1404,7 @@
 }
 
 .network__profile-kicker {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--gold-light);
 }
@@ -1439,7 +1439,7 @@
 }
 
 .network__profile-actions button {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: rgba(240, 230, 210, 0.36);
   border-bottom: 1px solid rgba(240, 230, 210, 0.15);
@@ -1452,7 +1452,7 @@
 
 .network__relations-title {
   margin-bottom: 7px;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: rgba(240, 230, 210, 0.4);
 }
@@ -1493,7 +1493,7 @@
 
 .network__relations-note {
   margin-top: 10px;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.8;
   color: rgba(240, 230, 210, 0.26);
 }
@@ -1653,3 +1653,4 @@
     font-size: 23px;
   }
 }
+

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Seal } from './Seal'
+import { divisionForPath } from '../data/divisions'
 
 type PageHeaderProps = {
   eyebrow: string
@@ -10,38 +12,33 @@ type PageHeaderProps = {
   index?: string
 }
 
+/** 分册扉页：编号、分册名、大标题、拉丁副题、说明 */
 export function PageHeader({ eyebrow, title, en, desc, seal = '梦', index }: PageHeaderProps) {
+  const { pathname } = useLocation()
+  const division = divisionForPath(pathname)
+
   return (
     <header className="page-head">
-      <div className="page-head__deco" aria-hidden="true">
-        <span className="page-head__watermark">{seal}</span>
-        <span className="page-head__orb" />
-        <span className="page-head__mist page-head__mist--a" />
-        <span className="page-head__mist page-head__mist--b" />
-        <svg className="page-head__hills" viewBox="0 0 1440 260" preserveAspectRatio="none" focusable="false">
-          <path
-            d="M0 206 C 140 168 240 118 380 136 C 520 154 596 218 736 212 C 876 206 952 132 1092 126 C 1232 120 1340 172 1440 196 L1440 260 L0 260 Z"
-            fill="currentColor"
-            opacity="0.6"
-          />
-          <path
-            d="M0 238 C 190 204 360 190 540 208 C 720 226 864 202 1044 202 C 1210 202 1340 230 1440 242 L1440 260 L0 260 Z"
-            fill="currentColor"
-            opacity="0.38"
-          />
-        </svg>
-      </div>
       <div className="wrap page-head__inner">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
+        <div className="page-head__no" aria-hidden="true">
+          {division.no}
+        </div>
+        <div className="page-head__main">
           <h1 className="page-head__title">
             {title}
             {en ? <em>{en}</em> : null}
           </h1>
+          <p className="page-head__meta">
+            <span>{eyebrow}</span>
+            <span>
+              {division.label} · {division.note}
+            </span>
+          </p>
           <div className="page-head__desc">{desc}</div>
         </div>
-        <div className="page-head__seal">
-          <Seal char={seal} size={86} />
+        <div className="page-head__mark">
+          <Seal char={seal} size={64} />
+          <span className="page-head__plate">PLATE {division.no}</span>
         </div>
       </div>
       {index ? <span className="page-head__index">{index}</span> : null}

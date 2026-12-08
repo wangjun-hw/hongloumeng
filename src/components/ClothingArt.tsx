@@ -1,4 +1,4 @@
-import { useId } from 'react'
+﻿import { useId } from 'react'
 import type { ClothingItem } from '../data/types'
 
 type Shape =
@@ -966,9 +966,10 @@ export function ClothingArt({ item, className = '' }: { item: ClothingItem; clas
           {seal}
         </text>
       </g>
-      <text x="30" y="318" fontFamily="Microsoft YaHei, sans-serif" fontSize="10" fill={dark} opacity="0.45" letterSpacing="3">
+      <text x="30" y="318" fontFamily="SimHei, sans-serif" fontSize="11" fill={dark} opacity="0.8" letterSpacing="3">
         依原文描写意绘
       </text>
     </svg>
   )
 }
+

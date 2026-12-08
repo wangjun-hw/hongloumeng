@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    首页：夜园、导览、十二钗、诗卷、园图、器衣、四时影
    ============================================================ */
 
@@ -117,7 +117,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.32em;
   color: rgba(240, 230, 210, 0.5);
   text-transform: uppercase;
@@ -158,7 +158,7 @@
 .hero__title-seal span {
   writing-mode: vertical-rl;
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.38em;
   color: rgba(240, 230, 210, 0.45);
 }
@@ -239,7 +239,7 @@
 
 .hero__poem-foot span {
   writing-mode: vertical-rl;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   color: rgba(240, 230, 210, 0.38);
 }
@@ -285,7 +285,7 @@
 }
 
 .hero__stat-label {
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   margin-left: 3px;
   padding-left: 10px;
@@ -301,7 +301,7 @@
   background: none;
   cursor: pointer;
   font-family: var(--font-kai);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.36em;
   color: rgba(240, 230, 210, 0.5);
   writing-mode: vertical-rl;
@@ -340,7 +340,7 @@
 .hero__edition {
   justify-self: end;
   text-align: right;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   line-height: 2.1;
   color: rgba(240, 230, 210, 0.4);
@@ -375,7 +375,7 @@
 }
 
 .sec-head__eyebrow {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.3em;
   color: var(--ink-faint);
   text-transform: uppercase;
@@ -524,7 +524,7 @@
 }
 
 .guide-card__meta {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--ink-faint);
   padding-right: 2px;
@@ -705,7 +705,7 @@
 }
 
 .beauty-card__flower {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
   text-align: right;
@@ -924,7 +924,7 @@
 
 .spot-line__index {
   font-family: var(--font-kai);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--gold);
   padding-top: 5px;
@@ -941,7 +941,7 @@
 .spot-line h3 em {
   font-family: var(--font-song);
   font-style: normal;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--ink-faint);
 }
@@ -965,7 +965,7 @@
 .spot-line__owner {
   display: inline-block;
   margin-top: 8px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--ink-faint);
 }
@@ -1041,7 +1041,7 @@
 }
 
 .object-card__kicker {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.34em;
   color: var(--ink-faint);
 }
@@ -1069,7 +1069,7 @@
 }
 
 .object-card__tags li {
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--ink-mute);
   border: 1px solid var(--line);
@@ -1321,7 +1321,7 @@
 }
 
 .film-cell__sub {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   color: var(--gold-light);
 }
@@ -1343,7 +1343,7 @@
   align-items: center;
   gap: 20px;
   margin-top: 20px;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: rgba(240, 230, 210, 0.34);
 }
@@ -1530,3 +1530,4 @@
     align-items: flex-start;
   }
 }
+

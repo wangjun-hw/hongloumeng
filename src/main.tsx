@@ -14,6 +14,7 @@ import './styles/literature.css'
 import './styles/objects.css'
 import './styles/film.css'
 import './styles/refine.css'
+import './styles/manual.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

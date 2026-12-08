@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T08:00:00.000Z",
+  "title": "Design System: 红楼梦研习馆 · 手册与胶版",
+  "extensions": {
+    "colorMeta": {
+      "board-chapters": { "role": "brand", "displayName": "章回 · 氧化橙", "canonical": "#d9581c", "tonalRamp": ["#fbe6db", "#f0b894", "#e58448", "#d9581c", "#9c3d10"] },
+      "board-home": { "role": "brand", "displayName": "总目 · 铬黄", "canonical": "#efc62e", "tonalRamp": ["#fdf4d0", "#f7e07a", "#efc62e", "#b8931a", "#7a5f0c"] },
+      "board-characters": { "role": "brand", "displayName": "人物 · 草绿", "canonical": "#467239", "tonalRamp": ["#e3ecd9", "#b3c9a2", "#7d9f69", "#467239", "#2c4a24"] },
+      "board-garden": { "role": "brand", "displayName": "大观园 · 青", "canonical": "#266b66", "tonalRamp": ["#dceceb", "#a3cbc9", "#5f9d99", "#266b66", "#123a37"] },
+      "board-poetry": { "role": "brand", "displayName": "诗词 · 群青", "canonical": "#2f5fa8", "tonalRamp": ["#dde6f4", "#a9bfe3", "#6f8fcc", "#2f5fa8", "#1a3560"] },
+      "board-history": { "role": "brand", "displayName": "历史 · 紫", "canonical": "#5c3f80", "tonalRamp": ["#e8e1f0", "#c1b0d4", "#8d71ab", "#5c3f80", "#331f4a"] },
+      "board-literature": { "role": "brand", "displayName": "文学 · 赭", "canonical": "#7d4f33", "tonalRamp": ["#efe2d8", "#d3b39c", "#a77a5b", "#7d4f33", "#472a19"] },
+      "board-artifacts": { "role": "brand", "displayName": "器皿 · 赭黄", "canonical": "#8a5f1b", "tonalRamp": ["#f2e6cd", "#dfc188", "#bb9044", "#8a5f1b", "#4f350c"] },
+      "board-clothing": { "role": "brand", "displayName": "服饰 · 绛", "canonical": "#6f3f56", "tonalRamp": ["#ecdfe7", "#cbaec0", "#9a7388", "#6f3f56", "#3d1f2f"] },
+      "board-film": { "role": "neutral", "displayName": "影像 · 墨", "canonical": "#232326", "tonalRamp": ["#efe9d4", "#9c988f", "#5b5a59", "#232326", "#111112"] },
+      "ink": { "role": "neutral", "displayName": "墨", "canonical": "#191919" },
+      "leaf": { "role": "surface", "displayName": "纸叶", "canonical": "#faf9f4" },
+      "desk": { "role": "surface", "displayName": "桌面", "canonical": "#e5e6e3" },
+      "vermilion": { "role": "accent", "displayName": "勘误朱", "canonical": "#c0271c" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "总目标题", "purpose": "首页刊名，只此一处。" },
+      "title": { "displayName": "分册大标", "purpose": "每册扉页的大标题，宋体，字距 0.02em。" },
+      "heading": { "displayName": "节标题", "purpose": "纸叶内的小节标题，黑体。" },
+      "body": { "displayName": "正文", "purpose": "宋体 17/1.85，栏宽 34em，首行缩进两字。" },
+      "label": { "displayName": "标签", "purpose": "黑体 11px、字距 0.3em；下限，不再更小。" },
+      "numeral": { "displayName": "编号与数字", "purpose": "Georgia，用于分册号、页码、统计数、表头。" },
+      "note": { "displayName": "图注与校记", "purpose": "仿宋 12px。" }
+    },
+    "shadows": [
+      { "name": "acetate-cut", "value": "2px 0 0 rgba(25, 25, 25, 0.26)", "purpose": "乳白胶版右侧硬切边，全站唯一的投影。" }
+    ],
+    "motion": [
+      { "name": "step-2", "value": "steps(2, end)", "purpose": "两帧步进，用于状态切换；全站不用缓动曲线。" }
+    ],
+    "breakpoints": [
+      { "name": "desktop", "value": "1240px" },
+      { "name": "tablet", "value": "1024px" },
+      { "name": "stack", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Fore-edge Tab",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "右页边的索引签，高度按分册篇幅分配；当前一枚探进版面。",
+      "html": "<a class=\"ds-tab is-current\" href=\"#/chapters\"><span class=\"ds-tab__no\">01</span><span class=\"ds-tab__label\">章回</span></a>",
+      "css": ".ds-tab{display:flex;align-items:center;justify-content:center;gap:6px;width:100px;padding:4px 0;background:#467239;color:#f7f3e6;border-top:1px solid rgba(25,25,25,.34);font-family:'SimHei','黑体',sans-serif;text-decoration:none}.ds-tab__no{font-family:Georgia,serif;font-size:11px;letter-spacing:.06em}.ds-tab__label{writing-mode:vertical-rl;font-size:13px;letter-spacing:.22em}.ds-tab:hover .ds-tab__label{text-decoration:underline;text-underline-offset:4px}.ds-tab.is-current{width:156px;margin-left:-56px;background:#d9581c;color:#141210;border-top:1px solid #191919;border-left:2px solid #191919;border-bottom:1px solid #191919}.ds-tab.is-current .ds-tab__label{font-size:20px;letter-spacing:.24em}"
+    },
+    {
+      "name": "Paper Leaf",
+      "kind": "custom",
+      "refersTo": "leaf",
+      "description": "正文所在的纸叶；板色只做框，不进入栏内。",
+      "html": "<main class=\"ds-leaf\"><p>本馆以人民文学出版社通行本一百二十回为据，按九个分册编次。</p></main>",
+      "css": ".ds-leaf{background:#faf9f4;padding:44px 48px 56px;border-top:1px solid rgba(25,25,25,.2);border-radius:0}.ds-leaf p{font-family:'SimSun','宋体',serif;font-size:17px;line-height:1.85;letter-spacing:.008em;color:#191919;max-width:34em;text-indent:2em;text-align:justify}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "方框按钮，黑底纸字，hover 反转。",
+      "html": "<a class=\"ds-btn-primary\" href=\"#/chapters\">从第一分册读起</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid #191919;background:#191919;color:#faf9f4;font-family:'SimHei','黑体',sans-serif;font-size:12px;letter-spacing:.24em;border-radius:0;text-decoration:none}.ds-btn-primary:hover{background:transparent;color:#191919}.ds-btn-primary:focus-visible{outline:2px solid #191919;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "一本摊开的案头手册",
+    "overview": "全站是一部九分册的案头手册：一块满版板色托住一张白纸叶，右页边九枚按篇幅裁切的索引签就是导航。读者用页边的厚薄认识这本书的分量，再用索引签走到下一册。板色属于框，纸叶属于正文，两者从不混淆。",
+    "keyCharacteristics": [
+      "一册一色，板色只做框",
+      "索引签的厚度＝篇幅比例",
+      "零圆角、零投影，只有一枚胶版硬切边",
+      "宋体正文 34em 栏宽，黑体 11px 标签",
+      "朱红只留给勘误"
+    ],
+    "rules": [
+      { "name": "板色不进正文", "body": "板色只出现在刊头、装订沟、索引签和页码上；正文永远落在纸叶上。", "section": "colors" },
+      { "name": "11px 地板", "body": "任何功能标签不小于 11px；注记 12px；正文 17px。", "section": "typography" },
+      { "name": "只有打孔是圆的", "body": "圆角一律为零；需要分层时用胶版、打孔与发丝线。", "section": "elevation" }
+    ],
+    "dos": [
+      "新页面从分册模型取板色、编号与索引签",
+      "用发丝线分隔，而不是卡片投影",
+      "列表用目录表（编号 + 行 + 篇幅条），不要九宫格卡片"
+    ],
+    "donts": [
+      "不要把正文放到板色上",
+      "不要使用朱红做强调或选中态",
+      "不要引入圆角、渐变文字、模糊玻璃或位移动画"
+    ]
+  }
+}
